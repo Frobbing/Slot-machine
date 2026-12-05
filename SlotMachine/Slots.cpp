@@ -2,11 +2,10 @@
 #include "Slots.h"
 
 
-Slots::Slots(const uint8_t (&pinsL)[2], const uint8_t (&pinsM)[2], const uint8_t (&pinsR)[2], const uint8_t &enable) 
-    : leftMotor(pinsL), 
-      middleMotor(pinsM), 
-      rightMotor(pinsR), 
-      enablePin(enable)
+Slots::Slots() 
+    : leftMotor(leftMotorPins), 
+      middleMotor(middleMotorPins), 
+      rightMotor(rightMotorPins)
 {
   initArrays();
   disableMotors();
