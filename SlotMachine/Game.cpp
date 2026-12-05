@@ -2,7 +2,7 @@
 #include "Game.h"
 
 Game::Game() 
-    : slots(leftMotorPins, middleMotorPins, rightMotorPins, enablePin)
+    : slots()
 {
   buttonState = HIGH;
   screen.changeState(IDLE);
