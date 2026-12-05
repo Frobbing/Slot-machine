@@ -71,7 +71,7 @@ int Game::calculateScore() {
   switch (bonusCount) {
     case 3: score = baseScore * bonusTripleX; return score;
     case 2: score = baseScore * bonusDoubleX; return score;
-    case 1: score += bonusPoint; break;
+    case 1: score = baseScore + bonusPoint; break;
     default: break;
   }
 
