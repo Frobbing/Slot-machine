@@ -4,7 +4,6 @@
 
 class Slots {
   private:
-    uint8_t enablePin;
     Motor leftMotor;
     Motor middleMotor;
     Motor rightMotor;
@@ -23,7 +22,7 @@ class Slots {
     void setTargets();
 
   public:
-    Slots(const uint8_t (&pinsL)[2], const uint8_t (&pinsM)[2], const uint8_t (&pinsR)[2], const uint8_t &enable);
+    Slots();
     int results[3];
     unsigned long lastResultTime;
     bool isRunning();
