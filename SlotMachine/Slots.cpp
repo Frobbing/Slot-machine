@@ -57,7 +57,12 @@ void Slots::startSpin() {
   setTargets();
   enableMotors();
   delay(100);
+
   run();
+
+  lastResultTime = millis();
+  delay(100);
+  disableMotors();
 }
 
 void Slots::genNewTargets() {
@@ -91,8 +96,5 @@ void Slots::run() {
   while(!allFinished) {
     allFinished = !runMotors();
   }
-  lastResultTime = millis();
-  delay(100);
-  disableMotors();
 }
 
