@@ -6,9 +6,9 @@ class Motor {
   private:
 
   public:
-    long offset;
-    AccelStepper stepper;
     Motor(const uint8_t (&pins)[2]);
-    void resetPosition();
-    void moveTo(long distance);
+    AccelStepper stepper; // AccelStepper instance for this motor.
+    long offset; // Distance from a default position. Used to calculate relative position.
+    void resetPosition(); // Saves current offset and sets current position to 0. 
+    void moveTo(long distance); // Calls 'moveTo' from the AccelStepper class. Final target position is 'distance' + 'offset'.
 };
