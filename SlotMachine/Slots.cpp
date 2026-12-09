@@ -49,20 +49,12 @@ void Slots::disableMotors() {
   digitalWrite(enablePin, HIGH);
 }
 
-void Slots::startSpin() {
+void Slots::prepareSpin() {
   initTargets();
   initResults();
   resetMotors();
   genNewTargets();
   setTargets();
-  enableMotors();
-  delay(100);
-
-  run();
-
-  lastResultTime = millis();
-  delay(100);
-  disableMotors();
 }
 
 void Slots::genNewTargets() {
@@ -76,7 +68,6 @@ void Slots::genNewTargets() {
 
 void Slots::setTargets() {
   for(int i = 0; i < 3; i++) {
-    Serial.println(targets[i]);
     motorArray[i]->moveTo(targets[i]);
   }
 }
@@ -92,9 +83,16 @@ bool Slots::runMotors() {
 }
 
 void Slots::run() {
+  enableMotors();
+  delay(100);
+
   bool allFinished = false;
   while(!allFinished) {
     allFinished = !runMotors();
   }
+
+  lastResultTime = millis();
+  delay(100);
+  disableMotors();
 }
 

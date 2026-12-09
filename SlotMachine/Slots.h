@@ -23,6 +23,6 @@ class Slots {
     Slots();
     int results[3]; // Stores the latest result for each slot.
     unsigned long lastResultTime; // Stores a timestamp of the last time the slots stopped spinning.
-    void startSpin(); // Executes a spin. Prepares motors and calls 'run'.
+    void prepareSpin(); // Executes a spin. Prepares motors and calls 'run'.
     void run(); // Runs the morors until they reach their target positions.
 };

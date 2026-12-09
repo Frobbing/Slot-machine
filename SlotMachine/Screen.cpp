@@ -18,6 +18,7 @@ void Screen::begin() {
 void Screen::changeState(ScreenState newState, int newResult, String symText) {
   state = newState;
   currentResult = newResult;
+  currentSymText = symText;
 }
 
 void Screen::changeState(ScreenState newState) {
