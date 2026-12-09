@@ -49,12 +49,10 @@ void Slots::disableMotors() {
   digitalWrite(enablePin, HIGH);
 }
 
-void Slots::prepareSpin() {
-  initTargets();
+void Slots::prepareTargets() {
   initResults();
-  resetMotors();
+  initTargets();
   genNewTargets();
-  setTargets();
 }
 
 void Slots::genNewTargets() {
@@ -82,7 +80,9 @@ bool Slots::runMotors() {
   return isRunning;
 }
 
-void Slots::run() {
+void Slots::spin() {
+  resetMotors();
+  setTargets();
   enableMotors();
   delay(100);
 

@@ -4,7 +4,7 @@
 
 static const long stepsPerRev = 1600; // Amount of steps the motors need to do for one full revolution.
 
-static const int screenResultTimeout = 5000; // Amount of milliseconds the spin results are visible for.
+static const int screenResultTimeout = 10000; // Amount of milliseconds the spin results are visible for.
 
 static const int buttonPin = 11;
 

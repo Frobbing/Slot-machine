@@ -13,12 +13,12 @@ void Game::beginScreen() {
 }
 
 void Game::spin() {
-  slots.prepareSpin();
+  slots.prepareTargets();
   int score = calculateScore();
   String scoreText = getSymText();
   screen.changeState(SPINNING, score, scoreText);
   screen.updateScreen();
-  slots.run();
+  slots.spin();
 }
 
 void Game::run() {
