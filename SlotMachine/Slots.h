@@ -18,6 +18,7 @@ class Slots {
     void enableMotors(); // Sets the enable pin to LOW.
     void disableMotors(); // Sets the eneble pin to HIGH.
     void setTargets(); // Gives each motor its target from the 'targets' array.
+    void setDirPins(int dir);
 
   public:
     Slots();

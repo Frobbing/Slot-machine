@@ -10,11 +10,15 @@ Motor::Motor(const uint8_t (&pins)[2])
 }
 
 void Motor::resetPosition() {
-  offset = stepper.targetPosition() % stepsPerRev;
+  long pos = stepper.currentPosition();
+  offset = (((offset + pos) % stepsPerRev) + stepsPerRev) % stepsPerRev;
   stepper.setCurrentPosition(0);
   stepper.moveTo(0);
 }
 
 void Motor::moveTo(long distance) {
-  stepper.moveTo(distance + offset);
+  int target = distance % stepsPerRev;
+  long spins = distance - target;
+  long reverse = ((offset - target) % stepsPerRev + stepsPerRev) % stepsPerRev;
+  stepper.moveTo(-(spins + reverse));
 }
