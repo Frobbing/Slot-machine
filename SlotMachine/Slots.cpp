@@ -50,8 +50,10 @@ void Slots::disableMotors() {
 }
 
 void Slots::prepareTargets() {
+  // Wipe old results and targets.
   initResults();
   initTargets();
+
   genNewTargets();
 }
 
@@ -84,7 +86,7 @@ void Slots::spin() {
   resetMotors();
   setTargets();
   enableMotors();
-  delay(100);
+  delay(100); // Motors might jump when enabled. Delay lets them settle.
 
   bool allFinished = false;
   while(!allFinished) {
