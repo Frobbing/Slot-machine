@@ -54,8 +54,8 @@ void Screen::drawResult() {
   lcd.print(currentSymText);
 
   String resultText = String(currentResult);
-  int offset = (16 - resultText.length()) / 2;
-  if(offset < 0) {offset = 0;}
+  int offset = (16 - resultText.length()) / 2; // Center text
+  if(offset < 0) {offset = 0;} // This should never come up.
   lcd.setCursor(offset, 1);
   lcd.print(resultText);
 }
