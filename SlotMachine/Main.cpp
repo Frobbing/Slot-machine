@@ -23,6 +23,7 @@ void Main::spin() {
 
 void Main::run() {
   int newButtonState = digitalRead(buttonPin);
+  // Check if the button has been pressed.
   if(newButtonState == HIGH && buttonState == LOW) {
     spin();
   }
@@ -31,9 +32,11 @@ void Main::run() {
 
   switch (screen.getState()) {
     case SPINNING:
+      // A spin blocks the program so reaching this means the spin has ended.
       screen.changeState(RESULT);
       break;
     case RESULT:
+      // Reset screen to idle once a specific time has passed.
       if (millis() - slots.lastResultTime > screenResultTimeout) {
         screen.changeState(IDLE);
       }
@@ -76,13 +79,16 @@ int Main::calculateScore() {
     default: break;
   }
 
+  // 'sortedResults = slots.results' doesn't work.
   int sortedResults[3] = {slots.results[0], slots.results[1], slots.results[2]};
   sort(sortedResults);
 
+  // Check for triple. If both ends of the sorted array are equal, all the elements are equal.
   if(sortedResults[0] == sortedResults[2]) {
     score += baseScore * defaultTripleX;
     return score;
   }
+  // Check for double
   if(sortedResults[0] == sortedResults[1] || sortedResults[1] == sortedResults[2]) {
     score += baseScore * defaultDoubleX;
     return score;
