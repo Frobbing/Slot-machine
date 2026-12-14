@@ -1,14 +1,14 @@
-#include "Game.h"
+#include "Main.h"
 
-Game game;
+Main main;
 
 void setup() {
-  game.beginScreen(); // See game.h
+  main.beginScreen(); // See main.h
   pinMode(enablePin, OUTPUT);
   pinMode(buttonPin, INPUT_PULLUP);
   randomSeed(analogRead(A3)); // Open input pin A3, generates random noise for seed. 
 }
 
 void loop() {
-  game.run(); // See game.h
+  main.run(); // See main.h
 }
